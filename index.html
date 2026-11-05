@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<link rel="icon" type="image/png" href="calculator.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iBasterisk IP Calculator</title>
+<style>
+:root {
+  --bg:#0b0f14;
+  --panel:#111c26;
+  --cyan:#00c8ff;
+  --green:#00ff88;
+  --text:#e8f4ff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+main {
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+}
+header {text-align:center}
+h1 {color:var(--cyan)}
+h2 {color:var(--cyan)}
+.card {
+  background:var(--panel);
+  padding:22px;
+  margin:18px 0;
+  border:1px solid #244253;
+  border-radius:12px;
+}
+.fields {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:15px;
+}
+label {display:block;margin-bottom:8px}
+input {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  background:#071018;
+  border:1px solid var(--cyan);
+  color:white;
+  border-radius:6px;
+  font-size:16px;
+}
+button {
+  background:#093021;
+  color:var(--green);
+  border:1px solid var(--green);
+  padding:12px 18px;
+  border-radius:7px;
+  cursor:pointer;
+}
+button:hover {background:#14563d}
+button.active {
+  background:var(--green);
+  color:#06130d;
+}
+.lang {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:18px;
+}
+.result {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #294252;
+}
+.result strong {color:var(--green)}
+.planner-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.highlight {
+  padding:15px;
+  margin-top:15px;
+  border:1px solid var(--green);
+  border-radius:8px;
+}
+.steps {line-height:1.8}
+.steps p {
+  background:#09141d;
+  padding:10px;
+  border-left:3px solid var(--cyan);
+}
+.error {color:#ff7777}
+footer {text-align:center;color:#829baa}
+@media(max-width:600px) {
+  .fields,.planner-grid {grid-template-columns:1fr}
+  .result {flex-direction:column}
+}
+
+/* iBasterisk binary and subnet visualization */
+
+#visualizer {
+  overflow-wrap: anywhere;
+}
+
+#visualizer select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 18px;
+  color: #00ff88;
+  background: #071018;
+  border: 1px solid #00c8ff;
+  border-radius: 7px;
+}
+
+.binary-line {
+  margin: 12px 0;
+  padding: 12px;
+  background: #071018;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.binary-bits {
+  display: flex;
+  gap: 3px;
+  width: max-content;
+  margin-top: 9px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.binary-bits span {
+  padding: 5px 2px;
+  border-radius: 3px;
+}
+
+.binary-bits span:nth-child(8n) {
+  margin-right: 10px;
+}
+
+.network-bit {
+  color: #00c8ff;
+  background: #10313b;
+}
+
+.host-bit {
+  color: #00ff88;
+  background: #103020;
+}
+
+.subnet-row {
+  margin: 9px 0;
+  padding: 12px;
+  border: 1px solid #244253;
+  border-radius: 8px;
+  background: #071018;
+}
+
+.subnet-row strong {
+  color: #00ff88;
+}
+
+.subnet-row small {
+  display: block;
+  margin-top: 6px;
+  color: #a4bac9;
+}
+
+.subnet-note {
+  color: #a4bac9;
+  line-height: 1.6;
+}
+
+
+/* Highlight subnet containing entered IP */
+
+.subnet-row.current-subnet {
+  border: 2px solid #00ff88;
+  background: #082519;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.22);
+}
+
+.current-subnet-badge {
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #00ff88;
+  color: #06130d;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🌐 iBasterisk IP Calculator</h1>
+<p id="subtitle">IPv4 kalkulačka a plánovač siete</p>
+<div class="lang">
+<button data-lang="sk">🇸🇰 SK</button>
+<button data-lang="en">🇬🇧 EN</button>
+</div>
+</header>
+
+<section class="card">
+<h2 id="input-title">🧮 Výpočet IPv4 siete</h2>
+<div class="fields">
+<div>
+<label id="ip-label" for="ip">IPv4 adresa</label>
+<input id="ip" value="10.10.10.100">
+</div>
+<div>
+<label id="prefix-label" for="prefix">CIDR prefix</label>
+<input id="prefix" type="number" min="0" max="32" value="24">
+</div>
+</div>
+<p id="error" class="error" role="alert"></p>
+<button id="calculate">Vypočítať</button>
+</section>
+
+<section class="card">
+<h2 id="results-title">📊 Výsledky</h2>
+<div id="results"></div>
+</section>
+
+<section class="card">
+<h2 id="planner-title">🖥️ Plánovač zariadení</h2>
+<div class="planner-grid">
+<label>💻 <span id="pcs-label">Počítače</span>
+<input id="pcs" type="number" min="0" value="100"></label>
+<label>🖨️ <span id="printers-label">Tlačiarne</span>
+<input id="printers" type="number" min="0" value="10"></label>
+<label>🖥️ <span id="servers-label">Servery</span>
+<input id="servers" type="number" min="0" value="5"></label>
+<label>🔒 <span id="reserved-label">Rezervované IP</span>
+<input id="reserved" type="number" min="0" value="5"></label>
+</div>
+<div id="planner-results"></div>
+</section>
+
+
+<section class="card" id="visualizer">
+  <h2 id="binary-title">🔢 Binárny výpočet AND</h2>
+  <p id="binary-description"></p>
+  <div id="binary-output"></div>
+
+  <h2 id="subnet-title">🌐 Rozdelenie podsietí</h2>
+  <label for="split-prefix" id="split-label">
+    Nový CIDR prefix
+  </label>
+  <select id="split-prefix"></select>
+  <div id="subnet-output"></div>
+</section>
+
+<section class="card">
+<h2 id="steps-title">📖 Postup výpočtu</h2>
+<div id="steps" class="steps"></div>
+</section>
+
+<footer>Made with ❤️ by iBasterisk</footer>
+</main>
+<script src="calculator.js"></script>
+<script src="planner.js"></script>
+<script src="visualizer.js"></script>
+</body>
+</html>

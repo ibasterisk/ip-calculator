@@ -1,0 +1,8 @@
+services:
+  ip-calculator:
+    build: .
+    container_name: ip-calculator
+    restart: unless-stopped
+    ports:
+      - "${CALCULATOR_BIND_IP}:3120:80"
+      - "${TAILSCALE_BIND_IP}:3120:80"
