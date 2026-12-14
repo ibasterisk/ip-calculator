@@ -6,6 +6,12 @@ A web application for IPv4 network and subnet calculations, device capacity plan
 
 The application is built with HTML, CSS, and JavaScript and runs on a Linux server in a Docker container using the Nginx web server.
 
+**[HTTP · 3120](http://127.0.0.1:3120)** · [`calculator.js`](calculator.js) · [`docker-compose.yml`](docker-compose.yml)
+
+Try `10.10.10.100` with prefix `24`. Expect network `10.10.10.0/24`, broadcast `10.10.10.255` and 254 usable addresses. Both bind addresses in `.env` must exist on the server.
+
+![🌐 iBasterisk IP Calculator](images/preview.jpg)
+
 ## 🧮 Features
 
 - IPv4 address and subnet mask calculations.
@@ -71,11 +77,11 @@ nano .env
 Configure the server's network interface IP addresses in `.env`:
 
 ```dotenv
-CALCULATOR_BIND_IP=10.10.8.6
-TAILSCALE_BIND_IP=100.69.3.6
+CALCULATOR_BIND_IP=127.0.0.1
+TAILSCALE_BIND_IP=100.64.0.1
 ```
 
-These addresses represent the current deployment and serve as examples. Adjust them to match the network configuration of another server.
+The sample uses loopback and a placeholder Tailscale IP. Replace the placeholder with your own Tailscale address. If you only need loopback, remove the Tailscale port binding from the Compose file.
 
 The `.env` file is not included in the GitHub repository.
 ### 3. Start the Application

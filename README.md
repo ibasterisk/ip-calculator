@@ -1,10 +1,16 @@
-\# 🌐 iBasterisk IP Calculator
+# 🌐 iBasterisk IP Calculator
 
 [![Slovenčina](images/sk.png)](README.md) | [![English](images/en.png)](README_EN.md)
 
 Webová aplikácia na výpočty IPv4 sietí a podsietí, plánovanie počtu zariadení a vizualizáciu sieťových výpočtov.
 
 Aplikácia je vytvorená pomocou HTML, CSS a JavaScriptu a prevádzkovaná na Linux serveri v Docker kontajneri s webovým serverom Nginx.
+
+**[HTTP · 3120](http://127.0.0.1:3120)** · [`calculator.js`](calculator.js) · [`docker-compose.yml`](docker-compose.yml)
+
+Skús adresu `10.10.10.100` s prefixom `24`. Výsledkom je sieť `10.10.10.0/24`, broadcast `10.10.10.255` a 254 použiteľných adries. Obe adresy v `.env` musia byť dostupné na serveri.
+
+![🌐 iBasterisk IP Calculator](images/preview.jpg)
 
 ## 🧮 Funkcionalita
 
@@ -71,11 +77,11 @@ nano .env
 V súbore `.env` nastavíme IP adresy sieťových rozhraní servera:
 
 ```dotenv
-CALCULATOR_BIND_IP=10.10.8.6
-TAILSCALE_BIND_IP=100.69.3.6
+CALCULATOR_BIND_IP=127.0.0.1
+TAILSCALE_BIND_IP=100.64.0.1
 ```
 
-Uvedené adresy sú príkladom aktuálneho nasadenia. Na inom serveri ich upravíme podľa jeho konfigurácie.
+Príklad používa lokálnu adresu a vzorovú IP Tailscale. Nahraď ju vlastnou adresou Tailscale. Ak chceš iba lokálny prístup, vynechaj v Compose riadok s portom pre Tailscale.
 
 Súbor `.env` nie je súčasťou GitHub repozitára.
 
