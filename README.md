@@ -8,7 +8,7 @@ Aplikácia je vytvorená pomocou HTML, CSS a JavaScriptu a prevádzkovaná na Li
 
 **[HTTP · 3120](http://127.0.0.1:3120)** · [`calculator.js`](calculator.js) · [`docker-compose.yml`](docker-compose.yml)
 
-Skús adresu `10.10.10.100` s prefixom `24`. Výsledkom je sieť `10.10.10.0/24`, broadcast `10.10.10.255` a 254 použiteľných adries. Obe adresy v `.env` musia byť dostupné na serveri.
+Skúste adresu `10.10.10.100` s prefixom `24`. Výsledkom je sieť `10.10.10.0/24`, broadcast `10.10.10.255` a 254 použiteľných adries. Obe adresy v `.env` musia byť dostupné na serveri.
 
 ![🌐 iBasterisk IP Calculator](images/preview.jpg)
 
@@ -81,7 +81,7 @@ CALCULATOR_BIND_IP=127.0.0.1
 TAILSCALE_BIND_IP=100.64.0.1
 ```
 
-Príklad používa lokálnu adresu a vzorovú IP Tailscale. Nahraď ju vlastnou adresou Tailscale. Ak chceš iba lokálny prístup, vynechaj v Compose riadok s portom pre Tailscale.
+Príklad používa lokálnu adresu a vzorovú IP Tailscale. Nahraďte ju vlastnou adresou Tailscale. Ak chcete iba lokálny prístup, vynechajte v Compose riadok s portom pre Tailscale.
 
 Súbor `.env` nie je súčasťou GitHub repozitára.
 
